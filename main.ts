@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry = `// main.mjs - fastest CSV dedupe: one pass, one Set, no parsing.
+const entry = `// main.mjs - CSV dedupe in one pass: no field parsing, whole lines are keys.
+// CRLF input survives untouched: the \\r rides on each line, join restores it.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 
 for (const name of readdirSync("/input")) {
